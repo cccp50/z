@@ -14,10 +14,20 @@ jobs:
           bun-version: latest
       - name: Install dependencies
         run: bun install --frozen-lockfile
+      - name: Base path
+        id: base
+        # Свой домен (public/CNAME) отдаёт сайт из корня — префикс не нужен.
+        # Без него сайт живёт на github.io/<user>/<repo> и нужна база /<repo>.
+        run: |
+          if [ -f public/CNAME ]; then
+            echo "path=" >> "$GITHUB_OUTPUT"
+          else
+            echo "path=/$(echo "$GITHUB_REPOSITORY" | cut -d/ -f2)" >> "$GITHUB_OUTPUT"
+          fi
       - name: Build
         run: bun run build
         env:
-          NEXT_PUBLIC_BASE_PATH: /z
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.base.outputs.path }}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
