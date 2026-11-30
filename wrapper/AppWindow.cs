@@ -69,6 +69,31 @@ public class AppWindow : Form
         {
             Icon = new Icon(iconPath);
         }
+        else
+        {
+            // Single-file публикация не оставляет app.ico рядом с exe,
+            // поэтому берём его из ресурсов сборки (см. Zame.csproj).
+            try
+            {
+                using Stream? resource = typeof(AppWindow).Assembly.GetManifestResourceStream("app.ico");
+                if (resource != null)
+                {
+                    Icon = new Icon(resource);
+                }
+                else
+                {
+                    Icon? embedded = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+                    if (embedded != null)
+                    {
+                        Icon = embedded;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Program.Log("icon: " + ex.Message);
+            }
+        }
         FormBorderStyle = FormBorderStyle.None;
         MaximizedBounds = Screen.PrimaryScreen?.WorkingArea ?? new Rectangle(0, 0, 1280, 800);
         WindowState = FormWindowState.Maximized;
@@ -383,7 +408,9 @@ public class AppWindow : Form
         catch
         {
         }
-        _web.Source = new Uri("https://app.local/index.html");
+        // В статическом экспорте index.html — это лендинг с кнопкой
+        // «скачать», а само приложение лежит в app/index.html.
+        _web.Source = new Uri("https://app.local/app/index.html");
         _snapshotTimer = new System.Windows.Forms.Timer
         {
             Interval = 30000
