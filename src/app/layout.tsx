@@ -71,8 +71,8 @@ const shantell = Shantell_Sans({
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 export const metadata: Metadata = {
     title: "Замечательно",
-    description: "Учебный проект: бесконечные холсты с заметками, задачами, изображениями, колонками и вложенными листами. Данные хранятся локально.",
-    keywords: ["листы", "заметки", "мозговой штурм", "замечательно"],
+    description: "Цифровое убежище ваших данных: заметки, документы, изображения, рисунки.",
+    keywords: ["заметки"],
     icons: {
         icon: [
             { url: `${basePath}/favicon.svg`, type: "image/svg+xml" },
