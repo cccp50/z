@@ -30,6 +30,13 @@
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2792.45" />
   </ItemGroup>
 
+  <!-- ApplicationIcon вшивает иконку в exe (её видит Проводник), но WinForms
+       берёт иконку окна из Form.Icon. Поэтому кладём ту же app.ico ещё и
+       ресурсом в сборку: single-file публикация не оставляет файл рядом с exe. -->
+  <ItemGroup>
+    <EmbeddedResource Include="app.ico" LogicalName="app.ico" />
+  </ItemGroup>
+
   <!-- Подпроекты (ядро vault и тесты) не должны глоббиться в приложение -->
   <ItemGroup>
     <Compile Remove="Vault.Core/**/*.cs" />
