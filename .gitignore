@@ -1,0 +1,20 @@
+# Артефакты сборки — в git не нужны
+node_modules/
+.next/
+out/
+tsconfig.tsbuildinfo
+next-env.d.ts
+# Артефакты сборки обёртки (dotnet publish)
+wrapper/bin/
+wrapper/obj/
+# Скомпилированный десктоп-билд и дубликаты исходников
+4windows/
+*.exe
+# IDE / ОС
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+Thumbs.db
+.DS_Store

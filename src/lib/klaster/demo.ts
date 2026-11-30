@@ -1,0 +1,7 @@
+import type { Board } from './types';
+export function createSeed(): {
+    boards: Record<string, Board>;
+    openBoardId: string | null;
+} {
+    return { boards: {}, openBoardId: null };
+}

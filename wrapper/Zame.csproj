@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Замечательно</RootNamespace>
+    <AssemblyName>3</AssemblyName>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <AssemblyTitle>Замечательно</AssemblyTitle>
+    <Product>Замечательно</Product>
+    <Company>Замечательно</Company>
+    <!-- PerMonitorV2: без размытия на мультимониторных конфигурациях с разным DPI -->
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <PublishDocumentationFiles>false</PublishDocumentationFiles>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <PublishAot>false</PublishAot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2792.45" />
+  </ItemGroup>
+
+  <!-- Подпроекты (ядро vault и тесты) не должны глоббиться в приложение -->
+  <ItemGroup>
+    <Compile Remove="Vault.Core/**/*.cs" />
+    <Compile Remove="Vault.Tests/**/*.cs" />
+    <Compile Remove="Vault.Core/obj/**" />
+    <Compile Remove="Vault.Tests/obj/**" />
+    <None Remove="Vault.Core/**" />
+    <None Remove="Vault.Tests/**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="Vault.Core/Vault.Core.csproj" />
+  </ItemGroup>
+
+</Project>
