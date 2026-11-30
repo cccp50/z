@@ -16,7 +16,7 @@ function currentGreeting(date: Date): string {
     for (const g of GREETINGS) {
         if (hours >= g.from && hours < g.to) return g.text;
     }
-    return 'Доброго времени суток!';
+    return 'Доброго!';
 }
 
 export default function DemoPage() {
