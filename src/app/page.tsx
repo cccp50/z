@@ -1,4 +1,8 @@
+'use client';
+
+import { useEffect, useState } from 'react';
 import { DOWNLOAD_URL } from '@/lib/klaster/webdemo';
+import './landing.css';
 
 const GREETINGS: { from: number; to: number; text: string }[] = [
     { from: 5, to: 11.5, text: 'Доброе утро!' },
@@ -7,9 +11,8 @@ const GREETINGS: { from: number; to: number; text: string }[] = [
     { from: 23.5, to: 29, text: 'Доброй ночи!' },
 ];
 
-function currentGreeting(): string {
-    const now = new Date();
-    const hours = now.getHours() + now.getMinutes() / 60;
+function currentGreeting(date: Date): string {
+    const hours = date.getHours() + date.getMinutes() / 60;
     for (const g of GREETINGS) {
         if (hours >= g.from && hours < g.to) return g.text;
     }
@@ -17,27 +20,56 @@ function currentGreeting(): string {
 }
 
 export default function DemoPage() {
-    const greeting = currentGreeting();
+    // Страница статическая: приветствие считаем на клиенте по часам посетителя,
+    // иначе в экспорт попадёт время сборки.
+    const [greeting, setGreeting] = useState('');
+
+    useEffect(() => {
+        const update = () => setGreeting(currentGreeting(new Date()));
+        update();
+        const id = window.setInterval(update, 60_000);
+        return () => window.clearInterval(id);
+    }, []);
 
     return (
-        <main className="min-h-screen bg-[#f5f5f7] text-[#1d1d1f] font-sans antialiased selection:bg-[#0071e3] selection:text-white">
-            <section className="max-w-6xl mx-auto px-6 py-32 text-center">
-                <h1 className="text-7xl md:text-9xl font-medium tracking-tight mb-12 text-[#1d1d1f]">
-                    {greeting}
-                </h1>
-                <div className="flex flex-col items-center gap-8">
-                    <a
-                        href="./app/"
-                        className="text-4xl md:text-5xl text-[#0071e3] underline underline-offset-4 hover:text-[#0071e3] transition-colors"
-                    >
-                        Демо в браузере
-                    </a>
-                    <a
-                        href={DOWNLOAD_URL}
-                        className="text-4xl md:text-5xl text-[#1d1d1f] underline underline-offset-4 hover:text-[#1d1d1f] transition-colors"
-                    >
-                        Скачать приложение
-                    </a>
+        <main className="landing">
+            <section className="landing-inner">
+                <h1 className="landing-title">{greeting}</h1>
+
+                <div className="landing-body">
+                    <p className="landing-lead">
+                        Предлагаю вниманию цифровые заметки: база данных из ссылок
+                        и записей на бесконечных листах.
+                    </p>
+
+                    <div className="landing-principles">
+                        <span className="landing-label">Принципы</span>
+                        <ul className="landing-list">
+                            <li>локальность,</li>
+                            <li>переносимость на флешке,</li>
+                            <li>удобство визуализирования самой базы.</li>
+                        </ul>
+                    </div>
+
+                    <p>
+                        Заметки, ссылки, какие-то схемки, списки, важные тексты,
+                        картинки — всё организовано, локализовано и зашифровано
+                        в одном месте без интернета, аккаунтов, регистраций, облаков.
+                    </p>
+
+                    <p className="landing-motto">Ваше цифровое убежище.</p>
+
+                    <p>
+                        Для начала посмотрите{' '}
+                        <a className="landing-link" href="./app/">демо в браузере</a>.
+                    </p>
+
+                    <p>
+                        Полная версия —{' '}
+                        <a className="landing-link" href={DOWNLOAD_URL}>
+                            портативное приложение для винды
+                        </a>.
+                    </p>
                 </div>
             </section>
         </main>
