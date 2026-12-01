@@ -4,4 +4,4 @@
 export const IS_DEMO = process.env.NEXT_PUBLIC_DEMO === '1';
 // Ссылка на скачивание полной версии для Windows. Обязательна при релизах;
 // задаётся переменной NEXT_PUBLIC_DOWNLOAD_URL при сборке.
-export const DOWNLOAD_URL = process.env.NEXT_PUBLIC_DOWNLOAD_URL || '';
+export const DOWNLOAD_URL = process.env.NEXT_PUBLIC_DOWNLOAD_URL || 'https://github.com/cccp50/z/releases';
