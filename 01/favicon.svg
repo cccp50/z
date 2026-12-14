@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<title>Замечательно! — знак (упрощённый, малые размеры)</title>
+<g transform="translate(0.50 -33.00) scale(22.0)">
+<g fill="none" stroke="#DC052D" stroke-width="4.7" stroke-miterlimit="4">
+<path d="M12.5 23.5 H22 C29.5 23.5 34 27 34 31 C34 35 29.5 38.5 22 38.5 H12.5"/>
+<path d="M12.5 10.5 H34 L13.1 23.5" clip-path="url(#clipSmall)"/>
+</g>
+</g>
+<defs><clipPath id="clipSmall" clipPathUnits="userSpaceOnUse">
+<rect x="-10" y="-60" width="78" height="81.2"/>
+</clipPath></defs>
+</svg>
